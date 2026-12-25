@@ -4,35 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#10131c">
-  <meta name="description" content="Clock in and take on the rogue service bots in Scrap City: Tinheart Uprising, a pixel-art first-person arcade adventure.">
+  <meta name="description" content="Enter Moonlit Maison, a dreamy first-person fantasy arcade adventure starring enchanted porcelain dolls.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff754e'/%3E%3Ctext x='4' y='23' font-family='monospace' font-weight='bold' font-size='18' fill='%2311141c'%3ESC%3C/text%3E%3C/svg%3E">
-  <title>Scrap City: Tinheart Uprising</title>
+  <title>Moonlit Dolls: The Porcelain Uprising</title>
   <link rel="stylesheet" href="style.css">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 </head>
 <body>
   <main class="game-shell">
-    <canvas id="screen" aria-label="First-person robot arena"></canvas>
+    <canvas id="screen" aria-label="First-person fantasy doll arena"></canvas>
     <div class="scanlines" aria-hidden="true"></div>
     <header class="topbar">
-      <a class="brand" href="#" aria-label="Scrap City home"><span class="brand-mark">SC</span><span>SCRAP CITY<small>ARCADE DIVISION</small></span></a>
+      <a class="brand" href="#" aria-label="Moonlit Maison home"><span class="brand-mark">SC</span><span>MOONLIT MAISON<small>PORCELAIN ARCADE</small></span></a>
       <div class="top-right"><span class="status-dot"></span><span id="top-status">CABINET ONLINE</span><button id="sound-toggle" class="icon-btn" aria-label="Toggle sound">♪</button></div>
     </header>
 
     <section id="title-screen" class="screen-panel title-screen">
       <div class="title-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> AN ORIGINAL PIXEL-ARCADE ADVENTURE</p>
-        <h1>SCRAP<br><em>CITY</em><span class="title-star">✦</span></h1>
-        <div class="subtitle">TINHEART <span>UPRISING</span></div>
-        <p class="intro">The service bots have gone off-script.<br>Clock in. Lock on. Save the last good diner.</p>
-        <button id="start-demo" class="primary-btn"><span>▶</span> START FREE DEMO <b>01</b></button>
-        <div class="title-foot"><span>NO INSTALL · JUST PLAY</span><span>BUILD 1.04 <i>◆</i></span></div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> AN ENCHANTED ARCADE TALE</p>
+        <h1>MOONLIT<br><em>DOLLS</em><span class="title-star">✦</span></h1>
+        <div class="subtitle">PORCELAIN <span>UPRISING</span></div>
+        <p class="intro">The dreaming dolls have awakened.<br>Choose your light. Defend the moonlit ball.</p>
+        <button id="start-demo" class="primary-btn"><span>▶</span> ENTER THE BALL <b>01</b></button>
+        <div class="title-foot"><span>NO INSTALL · JUST PLAY</span><span>MOON EDITION <i>◆</i></span></div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="sun-disc"></div><div class="hero-grid"></div>
         <div class="hero-sign"><b>OPEN</b><span>24H · 7 DAYS</span></div>
-        <div class="hero-bot"><i class="antenna"></i><i class="bot-head"><b></b><b></b><u></u></i><i class="bot-body"><b></b><u></u></i><i class="arm arm-left"></i><i class="arm arm-right"></i><i class="leg leg-left"></i><i class="leg leg-right"></i></div>
-        <div class="hero-bot-mini">ROBO-DO / SERIES 04</div>
+        <div class="hero-doll" aria-label="Moon Queen"><i class="doll-crown">♛</i><i class="doll-head"><b></b><b></b><u></u></i><i class="doll-gown"><b></b><u></u></i><i class="doll-arm doll-arm-left"></i><i class="doll-arm doll-arm-right"></i></div>
+        <div class="hero-doll-mini">MOON QUEEN / CELTIC ROSE</div>
         <div class="spark spark-a">✦</div><div class="spark spark-b">+</div><div class="spark spark-c">✧</div>
       </div>
       <div class="title-ribbon">A LITTLE PIXEL MAYHEM <span>—</span> A LOT OF HEART</div>
@@ -42,22 +42,22 @@
       <div class="hud-top-left"><span class="mission-label">CURRENT SHIFT</span><strong id="mission-name">THE NIGHT SHIFT</strong><small id="mission-sub">DEMO · DINER DISTRICT</small></div>
       <div class="hud-top-center"><span class="wave-label">THREAT LEVEL</span><div class="threat-pips" id="threat-pips"></div></div>
       <button id="pause-btn" class="pause-btn" aria-label="Pause game">Ⅱ <span>PAUSE</span></button>
-      <div class="hud-bottom-left"><div class="health-icon">♥</div><div class="meter-block"><span>INTEGRITY <b id="health-value">100</b>%</span><div class="meter"><i id="health-bar"></i></div></div><div class="ammo-block"><span>CHARGE</span><b id="ammo-value">∞</b><small>PLASMA PULSE</small></div></div>
-      <div class="hud-bottom-right"><div class="objective"><small>OBJECTIVE</small><strong id="objective-text">CLEAR THE DINER</strong></div><div class="crosshair-label">[ MOUSE ] AIM &nbsp; [ CLICK ] FIRE</div></div>
+      <div class="hud-bottom-left"><div class="health-icon">♥</div><div class="meter-block"><span>GRACE <b id="health-value">100</b>%</span><div class="meter"><i id="health-bar"></i></div></div><div class="ammo-block"><span>MAGIC</span><b id="ammo-value">∞</b><small>MOONLIT PULSE</small></div></div>
+      <div class="hud-bottom-right"><div class="objective"><small>OBJECTIVE</small><strong id="objective-text">CLEAR THE GARDEN</strong></div><div class="crosshair-label">[ MOUSE ] AIM &nbsp; [ CLICK ] FIRE</div></div>
       <div id="hit-flash" class="hit-flash"></div><div id="toast" class="toast"></div>
     </section>
 
-    <section id="pause-screen" class="screen-panel modal hidden"><div class="modal-card"><span class="modal-icon">Ⅱ</span><p class="eyebrow">SHIFT ON HOLD</p><h2>TAKE A BREATHER</h2><p>The bots can wait. Your diner booth is still warm.</p><button id="resume-btn" class="primary-btn">BACK TO IT <b>↵</b></button><button id="quit-btn" class="text-btn">RETURN TO TITLE</button></div></section>
+    <section id="pause-screen" class="screen-panel modal hidden"><div class="modal-card"><span class="modal-icon">Ⅱ</span><p class="eyebrow">THE MUSIC IS PAUSED</p><h2>REST A MOMENT</h2><p>The moonlit ballroom can wait. Your chair remains by the curtains.</p><button id="resume-btn" class="primary-btn">RETURN TO THE BALL <b>↵</b></button><button id="quit-btn" class="text-btn">RETURN TO TITLE</button></div></section>
 
-    <section id="demo-clear" class="screen-panel modal hidden"><div class="modal-card wide-card"><div class="clear-stamp">SHIFT CLEARED <span>★ ★ ★</span></div><p class="eyebrow">NICE WORK, ROOKIE</p><h2>THE DINER IS SAFE.<br><em>FOR TONIGHT.</em></h2><p>You handled the demo crew. Out there, the whole city is waking up — kitchen bots, street sweepers, security units and one very grumpy head chef.</p><div class="mission-stats"><span><b>03</b> ROBOT TYPES</span><span><b id="demo-score">0000</b> SCRAP SCORE</span><span><b>01</b> DINER SAVED</span></div><button id="to-unlock" class="primary-btn">SEE THE FULL SHIFT <b>→</b></button><button id="replay-demo" class="text-btn">PLAY THE DEMO AGAIN</button></div></section>
+    <section id="demo-clear" class="screen-panel modal hidden"><div class="modal-card wide-card"><div class="clear-stamp">BALLROOM CLEARED <span>★ ★ ★</span></div><p class="eyebrow">A BRILLIANT PERFORMANCE</p><h2>THE ROSES ARE SAFE.<br><em>FOR TONIGHT.</em></h2><p>You calmed the first enchanted dolls. Beyond the garden gates, seven moonlit courts are stirring beneath a single silver crown.</p><div class="mission-stats"><span><b>03</b> DOLL COURTISANS</span><span><b id="demo-score">0000</b> STARLIGHT SCORE</span><span><b>01</b> GARDEN SAVED</span></div><button id="to-unlock" class="primary-btn">OPEN THE PALACE <b>→</b></button><button id="replay-demo" class="text-btn">DANCE THE DEMO AGAIN</button></div></section>
 
-    <section id="ad-screen" class="screen-panel modal hidden"><div class="ad-card"><div class="ad-top"><span class="ad-label">FICTIONAL SPONSOR SPOT <i>·</i> <b id="ad-count">01</b> / 03</span><span class="ad-time" id="ad-time">0:04</span></div><div class="ad-art" id="ad-art"><span class="ad-spark">✦</span><div class="ad-product-icon" id="ad-icon">☕</div><div class="ad-copy"><small id="ad-brand">PIXEL CUP CO.</small><h2 id="ad-headline">A HOT CUP<br>FOR A COLD CITY.</h2><p id="ad-tagline">Fuel your next shift, one pixel at a time.</p></div><div class="ad-stamp">100%<br>BOT-FREE</div></div><div class="ad-bottom"><span>This is a playful, in-game mock sponsor card. No real ad is loaded.</span><button id="ad-continue" class="primary-btn" disabled>PLEASE WAIT <b>···</b></button></div><div class="ad-progress"><i id="ad-progress"></i></div></div></section>
+    <section id="ad-screen" class="screen-panel modal hidden"><div class="ad-card"><div class="ad-top"><span class="ad-label">FICTIONAL SPONSOR SPOT <i>·</i> <b id="ad-count">01</b> / 03</span><span class="ad-time" id="ad-time">0:04</span></div><div class="ad-art" id="ad-art"><span class="ad-spark">✦</span><div class="ad-product-icon" id="ad-icon">☕</div><div class="ad-copy"><small id="ad-brand">PIXEL CUP CO.</small><h2 id="ad-headline">A HOT CUP<br>FOR A COLD CITY.</h2><p id="ad-tagline">Fuel your next shift, one pixel at a time.</p></div><div class="ad-stamp">100%<br>MOONBEAM</div></div><div class="ad-bottom"><span>This is a playful, in-game mock sponsor card. No real ad is loaded.</span><button id="ad-continue" class="primary-btn" disabled>PLEASE WAIT <b>···</b></button></div><div class="ad-progress"><i id="ad-progress"></i></div></div></section>
 
-    <section id="full-unlocked" class="screen-panel modal hidden"><div class="modal-card wide-card unlock-card"><div class="unlock-burst">✦</div><p class="eyebrow">ACCESS GRANTED · SHIFT 02</p><h2>WELCOME TO<br><em>THE UPRISING.</em></h2><p>All systems go. The whole city is yours to save — no real ads, purchases, or sign-up required.</p><div class="mission-stats"><span><b>06</b> NEW ARENAS</span><span><b>08</b> ROBOT CLASSES</span><span><b>01</b> BIG BAD BOSS</span></div><button id="start-full" class="primary-btn">START FULL CAMPAIGN <b>▶</b></button></div></section>
+    <section id="full-unlocked" class="screen-panel modal hidden"><div class="modal-card wide-card unlock-card"><div class="unlock-burst">✦</div><p class="eyebrow">ACCESS GRANTED · SHIFT 02</p><h2>WELCOME TO<br><em>THE UPRISING.</em></h2><p>All systems go. The whole city is yours to save — no real ads, purchases, or sign-up required.</p><div class="mission-stats"><span><b>06</b> NEW ARENAS</span><span><b>07</b> DOLL COURTS</span><span><b>01</b> BIG BAD BOSS</span></div><button id="start-full" class="primary-btn">START FULL CAMPAIGN <b>▶</b></button></div></section>
 
-      <section id="game-over" class="screen-panel modal hidden"><div class="modal-card"><span class="modal-icon danger">×</span><p class="eyebrow">SHIFT INTERRUPTED</p><h2>NEEDS A<br><em>SPARK.</em></h2><p>The bots got the better of you this time. The city still needs a hero.</p><button id="retry-btn" class="primary-btn">TRY AGAIN <b>↻</b></button><button id="over-title" class="text-btn">RETURN TO TITLE</button></div></section>
+      <section id="game-over" class="screen-panel modal hidden"><div class="modal-card"><span class="modal-icon danger">×</span><p class="eyebrow">SHIFT INTERRUPTED</p><h2>NEEDS A<br><em>SPARK.</em></h2><p>The moonlit court got the better of you this time. The kingdom still needs a hero.</p><button id="retry-btn" class="primary-btn">TRY AGAIN <b>↻</b></button><button id="over-title" class="text-btn">RETURN TO TITLE</button></div></section>
       <div class="mobile-controls" id="mobile-controls"><div class="dpad"><button data-move="forward">▲</button><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div><button id="mobile-fire" class="fire-btn">FIRE<br>✦</button></div>
-    <footer class="site-note"><span>© 198X-NEVER · SCRAP CITY ARCADE</span><span>MADE WITH <b>♥</b> & A SOLDERING IRON</span></footer>
+    <footer class="site-note"><span>© 198X-NEVER · MOONLIT MAISON</span><span>MADE WITH <b>♥</b> & STARLIGHT</span></footer>
   </main>
   <script type="module" src="game.js"></script>
 </body>
