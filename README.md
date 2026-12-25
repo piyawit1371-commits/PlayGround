@@ -16,3 +16,19 @@
 - 👤 [Explore the creator's projects](https://go.ondev.store/piyawit1371-commits).
 - 🌍 [Create with OMGithub](https://go.ondev.store/).
 <!-- omgithub:readme:end -->
+
+## Petalbound
+
+A standalone, hand-drawn-in-code pixel-art adventure. All characters, effects, and scenery are rendered from original canvas shapes—there are no imported image assets. Open `index.html` in a browser or run `./start.sh` in the project runtime.
+
+### Controls
+
+- **Move:** WASD or arrow keys
+- **Petal burst:** hold Space or J, then release; longer charges fan out more petals
+- **Petal slash:** Z or X (tap twice quickly for a stronger follow-up)
+- **Dash:** Shift or K (briefly invulnerable)
+- **Dance attack:** C or L (radial petals, nearby damage, and invulnerability)
+- **Sound:** click the music-note button
+
+Defeat the three garden guardians to restore the wild. The game also includes touch-friendly movement and action controls on small screens.
+
