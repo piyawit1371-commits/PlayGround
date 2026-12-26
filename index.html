@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#e9e5d9">
+<title>ASH & ASTRAL — A hand-drawn tale</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23e9e5d9'/%3E%3Cpath d='M32 7 49 56H15z' fill='%23171714'/%3E%3C/svg%3E">
+</head>
+<body>
+<main class="frame">
+  <header class="masthead"><span class="edition">A WOODCUT FABLE · NO. 01</span><span class="wordmark">ASH <i>&</i> ASTRAL</span><span class="chapter">A TALE OF THE IN-BETWEEN</span></header>
+  <section class="game-shell" aria-label="Ash and Astral game">
+    <canvas id="game" width="960" height="600" aria-label="Platform adventure game"></canvas>
+    <div class="topline"><span id="chapterLabel">PROLOGUE · THE TAKING</span><span class="progress-wrap"><span id="progressText">0%</span><span class="progress"><i id="progressFill"></i></span></span></div>
+    <div class="hud-left"><div class="sigil-row"><span class="sigil active" data-power="fire">♨<small>1</small></span><span class="sigil" data-power="lightning">ϟ<small>2</small></span><span class="sigil" data-power="ice">✳<small>3</small></span><span class="sigil locked" id="dimensionSigil">◉<small>4</small></span></div><span class="power-name" id="powerName">EMBER · FIRE</span></div>
+    <div class="hud-right"><span class="heart">♥</span><span id="lives">3</span><span class="separator">/</span><span class="relic">✦</span><span id="relics">0</span></div>
+    <div class="message" id="message"></div>
+    <div class="dialogue" id="dialogue"><span class="speaker">THE OLD STAR</span><p id="dialogueText"></p><button id="dialogueNext">CONTINUE <b>→</b></button></div>
+    <div class="pause-tag" id="pauseTag">PAUSED <span>PRESS P TO RESUME</span></div>
+  </section>
+  <footer class="controls"><span><b>MOVE</b> A / D or ← →</span><span><b>JUMP</b> SPACE / W / ↑</span><span><b>CAST</b> X / CLICK</span><span><b>CHANGE SIGIL</b> 1—4</span><span><b>PAUSE</b> P</span></footer>
+  <div class="touch-controls" aria-label="Touch controls"><div class="touch-group"><button data-key="left">←</button><button data-key="right">→</button></div><div class="touch-group"><button data-key="jump">↑</button><button data-key="cast">✧</button></div></div>
+  <div class="sound-note">HEADPHONES OPTIONAL · SOUND ON</div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
