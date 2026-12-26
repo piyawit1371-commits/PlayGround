@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eee9dc">
+<title>1 to 100 — A little paper nightmare</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Special+Elite&family=IM+Fell+English:ital@0;1&display=swap');
+:root{--paper:#eee9dc;--ink:#191916;--muted:#77746c;--rule:#c9c2b4;--red:#8b2c26}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#d7d1c5;color:var(--ink)}body{font-family:'DM Mono',monospace;display:grid;place-items:center;padding:clamp(10px,2.2vw,28px);background-image:radial-gradient(ellipse at 50% 10%,#eee9dc 0%,#d9d3c7 70%,#cbc5b9 100%)}
+.game{width:min(1160px,100%);background:var(--paper);border:1px solid #bdb6a8;box-shadow:0 20px 70px #29251c38,0 2px 6px #29251c24;position:relative;padding:16px 24px 18px;overflow:hidden}
+.game:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.17;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
+.topbar,.bottom{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between}.topbar{height:34px;border-bottom:1px solid var(--rule);padding-bottom:10px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#68645b}.brand{font-weight:500;color:var(--ink)}.edition{font-style:italic;letter-spacing:.08em}.sound{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:7px}.sound:hover{color:var(--red)}
+.stage{position:relative;margin:14px auto 12px;width:100%;aspect-ratio:16/9;background:#e8e2d5;border:1px solid #bcb5a7;overflow:hidden;box-shadow:inset 0 0 32px #322b1b10;touch-action:manipulation}.stage:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 9px #eee9dc44,inset 0 0 50px #24201513}.stage canvas{display:block;width:100%;height:100%}
+.bottom{min-height:72px;gap:14px}.caption{min-width:0;max-width:60%;}.chapter{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:5px}.prompt{font-family:'IM Fell English',serif;font-size:clamp(15px,2vw,21px);line-height:1.15}.actions{display:flex;align-items:center;gap:8px;flex-shrink:0}.action{font:500 11px 'DM Mono',monospace;letter-spacing:.11em;text-transform:uppercase;padding:13px 18px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;min-width:128px;transition:all .16s;box-shadow:3px 3px 0 #19191635}.action:hover{background:#38352f;transform:translate(-1px,-1px);box-shadow:4px 4px 0 #19191635}.action:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #19191635}.action.secondary{background:transparent;color:var(--ink)}.action.secondary:hover{background:#1919160c}.action:disabled{opacity:.42;cursor:default;transform:none}.meter{height:3px;background:#d3ccbd;margin-top:8px;overflow:hidden}.meter span{display:block;height:100%;width:0;background:var(--red);transition:width .5s ease}
+.egg-picker{display:none;position:absolute;z-index:4;bottom:15px;left:50%;transform:translateX(-50%);gap:clamp(5px,1.3vw,15px);width:max-content;max-width:94%;justify-content:center}.egg-option{width:clamp(48px,7vw,74px);height:clamp(53px,7.5vw,81px);border:1px solid #aaa294;background:#eee9dcdd;display:grid;place-items:center;cursor:pointer;transition:transform .15s,background .15s,border .15s}.egg-option:hover{transform:translateY(-4px)}.egg-option.selected{border:2px solid var(--ink);background:#fffdf6;box-shadow:3px 3px 0 #19191630}.egg-option svg{width:70%;height:74%}.egg-label{display:none}
+.footnote{position:relative;z-index:2;font-size:9px;letter-spacing:.11em;color:#817c71;text-transform:uppercase;border-top:1px solid var(--rule);padding-top:10px;display:flex;justify-content:space-between}.footnote span:last-child{font-family:'IM Fell English',serif;font-style:italic;text-transform:none;letter-spacing:.02em;font-size:12px}
+.game.ending{background:#050505;border-color:#050505;color:#eee9dc}.game.ending:before,.game.ending .topbar,.game.ending .bottom,.game.ending .footnote{opacity:0;transition:opacity 1.5s}.game.ending .stage{border-color:#050505;transition:all 1s}.game.ending .stage:after{box-shadow:inset 0 0 120px #000}
+@media(max-width:620px){body{padding:0;background:var(--paper);display:block}.game{min-height:100svh;width:100%;border:0;padding:12px 12px max(12px,env(safe-area-inset-bottom));box-shadow:none;display:flex;flex-direction:column;justify-content:center}.topbar{font-size:8px}.stage{aspect-ratio:4/3;margin:12px auto}.bottom{align-items:flex-end;min-height:84px;gap:8px}.caption{max-width:53%}.actions{gap:6px}.action{font-size:9px;min-width:94px;padding:12px 9px}.footnote{font-size:8px}.footnote span:last-child{font-size:10px}.egg-picker{bottom:8px}.prompt{font-size:17px}}
+@media(max-height:560px) and (min-width:621px){body{padding:6px}.game{padding-top:8px;padding-bottom:8px}.stage{margin:6px auto;max-height:calc(100vh - 150px);aspect-ratio:16/8.5}.topbar{height:27px}.bottom{min-height:56px}}
+</style>
+</head>
+<body>
+<main class="game" id="game">
+ <header class="topbar"><span class="brand">THE LITTLE NIGHTMARE CO.</span><span class="edition">A monochrome field trip · No. 01</span><button class="sound" id="sound" aria-label="Toggle sound">♪ SOUND OFF</button></header>
+ <section class="stage" id="stage" aria-label="Game scene"><canvas id="art" aria-label="Illustrated game world"></canvas><div class="egg-picker" id="picker" aria-label="Choose an egg companion"></div></section>
+ <section class="bottom"><div class="caption"><div class="chapter" id="chapter">A curious beginning</div><div class="prompt" id="prompt">There is a little egg. It is waiting.</div><div class="meter"><span id="progress"></span></div></div><div class="actions" id="actions"></div></section>
+ <footer class="footnote"><span id="footleft">A hand-drawn adventure in 100 small steps</span><span id="footright">Best viewed with the lights on.</span></footer>
+</main>
+<script>
+(()=>{
+const canvas=document.querySelector('#art'),ctx=canvas.getContext('2d'),game=document.querySelector('#game'),picker=document.querySelector('#picker');
+const chapterEl=document.querySelector('#chapter'),promptEl=document.querySelector('#prompt'),actions=document.querySelector('#actions'),progressEl=document.querySelector('#progress'),footL=document.querySelector('#footleft'),footR=document.querySelector('#footright');
+const W=1200,H=675;
+let state='cover',eggTaps=0,walk=0,stairs=0,climbStart=0, dangerStart=0,chosen=0,anim=0,last=0,soundOn=false,endingAt=0;
+const eggs=[{name:'The Plain One',mark:'·'},{name:'Cracked',mark:'✳'},{name:'Sleepy',mark:'—'},{name:'Spotted',mark:'●'},{name:'The Odd One',mark:'?' }];
+let audioCtx=null;
+function tone(freq=220,dur=.08,type='sine',vol=.035){if(!soundOn)return;try{audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(vol,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur)}catch{}}
+document.querySelector('#sound').onclick=e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'♪ SOUND ON':'♪ SOUND OFF';tone(440,.1)};
+function button(label,fn,secondary=false){const b=document.createElement('button');b.className='action'+(secondary?' secondary':'');b.textContent=label;b.onclick=fn;actions.appendChild(b);return b}
+function setUI(){actions.innerHTML='';picker.style.display='none';game.classList.toggle('ending',state==='ending');let chap='',prompt='',left='',right='';
+ switch(state){case'cover':chap='A curious beginning';prompt='There is a little egg. It is waiting.';left='A hand-drawn adventure in 100 small steps';right='Best viewed with the lights on.';button('Open',()=>{state='title';tone(320,.2);setUI()});break;
+ case'title':chap='The opening chapter';prompt='A little crack in a very big world.';left='A story about being small';right='Tap the egg to wake it.';button('Start',()=>{state='hatch';eggTaps=0;tone(360,.12);setUI()});break;
+ case'hatch':chap='The shell';prompt=`Tap the egg. ${Math.max(0,4-eggTaps)} little ${eggTaps===3?'tap':'taps'} to go.`;left='Hold your finger over the egg';right=`Shell integrity · ${Math.max(0,100-eggTaps*25)}%`;break;
+ case'fall':chap='Out into the world';prompt='The shell lets go. Down you go.';left='A very small beginning';right='';break;
+ case'choose':chap='A new little friend';prompt='Choose an egg. It will become your very stiff companion.';left='Pick carefully (or not)';right='Every one is a little strange.';picker.style.display='flex';button('Step outside',()=>{state='journey';walk=0;tone(180,.2);setUI()});break;
+ case'journey':chap=`The long way · ${Math.min(walk,6)} / 6`;prompt=walk<3?'Forward. The path is not very reassuring.':'Something is watching from the dark.';left='Tap WALK to take a step';right=walk<3?'Keep moving →':'The sign says: DO NOT LOOK';button('Walk →',advance);break;
+ case'tentacles':chap='Something underneath';prompt='Those are not holes. Those are eyes.';left='Do not go closer';right='The ink is moving.';if(anim-dangerStart>5.8)button('Keep walking',()=>{state='journey';walk=4;tone(300,.16);setUI()});break;
+ case'kraken':chap='The watcher';prompt='Two eyes, far too large to belong here.';left='It has noticed you';right='A button appeared. How convenient.';button('Press the eyes',()=>{state='climb';stairs=0;climbStart=performance.now();tone(90,.5,'triangle',.06);setUI()});break;
+ case'climb':chap=`Up, up, up · ${stairs} / 7`;prompt=stairs<4?'Quickly! The stairs are coming apart.':'Almost there. Do not look down.';left='Tap as fast as you can';right='There are more behind you.';button('Climb ↑',()=>{stairs++;tone(180+stairs*30,.08,'square',.025);if(stairs>=7){state='swarm';setTimeout(()=>{state='ending';endingAt=performance.now();setUI()},2000)}setUI()});break;
+ case'swarm':chap='One hundred';prompt='';left='';right='';break;
+ case'ending':chap='';prompt='';left='';right='';break;
+ }
+ chapterEl.textContent=chap;promptEl.textContent=prompt;footL.textContent=left;footR.textContent=right;progressEl.style.width=state==='journey'?`${Math.min(100,walk/6*100)}%`:state==='climb'?`${stairs/7*100}%`:'0%';
+}
+function egg(x,y,s,crack=false,variant=0){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#f8f5eb';ctx.strokeStyle='#191916';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,-82);ctx.bezierCurveTo(53,-80,61,-22,58,18);ctx.bezierCurveTo(54,63,28,82,0,82);ctx.bezierCurveTo(-31,81,-56,57,-59,18);ctx.bezierCurveTo(-65,-25,-49,-80,0,-82);ctx.closePath();ctx.fill();ctx.stroke();ctx.lineWidth=1;ctx.strokeStyle='#aaa394';ctx.beginPath();ctx.moveTo(-43,25);ctx.quadraticCurveTo(-17,42,2,36);ctx.stroke();if(variant===1){ctx.fillStyle='#191916';for(let i=0;i<5;i++){ctx.beginPath();ctx.arc((i%2?1:-1)*30,((i*31)%78)-32,3,0,Math.PI*2);ctx.fill()}}if(variant===2){ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-16,3);ctx.lineTo(-5,3);ctx.moveTo(12,3);ctx.lineTo(22,3);ctx.stroke()}else{ctx.fillStyle='#191916';ctx.beginPath();ctx.arc(-17,1,3,0,Math.PI*2);ctx.arc(17,1,3,0,Math.PI*2);ctx.fill()}if(crack){ctx.strokeStyle='#191916';ctx.lineWidth=2.3;ctx.beginPath();ctx.moveTo(4,-72);ctx.lineTo(-7,-43);ctx.lineTo(7,-32);ctx.lineTo(-5,-7);ctx.lineTo(10,8);ctx.lineTo(-2,33);ctx.stroke();ctx.beginPath();ctx.moveTo(-7,-43);ctx.lineTo(-20,-48);ctx.moveTo(7,-32);ctx.lineTo(20,-38);ctx.stroke()}ctx.restore()}
+function stick(x,y,s=1,pose=0){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.strokeStyle='#171715';ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';// rigid, geometric egg-headed figure
+ctx.beginPath();ctx.ellipse(0,-45,15,20,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(0,-25);ctx.lineTo(0,24);ctx.moveTo(-22,-7);ctx.lineTo(0,-17);ctx.lineTo(20,-5);ctx.moveTo(0,24);ctx.lineTo(-16,51);ctx.moveTo(0,24);ctx.lineTo(17,51);ctx.stroke();ctx.fillStyle='#171715';ctx.beginPath();ctx.arc(-5,-48,1.8,0,Math.PI*2);ctx.arc(5,-48,1.8,0,Math.PI*2);ctx.fill();ctx.restore()}
+function line(x1,y1,x2,y2,w=1,color='#34332f'){ctx.strokeStyle=color;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+function text(t,x,y,size=17,align='left',font='DM Mono',color='#282722'){ctx.fillStyle=color;ctx.font=`${size}px '${font}', monospace`;ctx.textAlign=align;ctx.fillText(t,x,y)}
+function ellipse(x,y,rx,ry,fill,stroke='#171715',lw=2){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();ctx.lineWidth=lw;ctx.strokeStyle=stroke;ctx.stroke()}
+function tentacle(x,y,len,phase,thick=20){ctx.save();ctx.lineCap='round';ctx.lineJoin='round';let pts=[];for(let i=0;i<=12;i++){let t=i/12;pts.push([x+Math.sin(phase+t*5+anim*.7)*len*.12*t,y-len*t])}ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.strokeStyle='#191916';ctx.lineWidth=thick;ctx.stroke();ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0]-thick*.3,p[1]):ctx.moveTo(p[0]-thick*.3,p[1]));ctx.strokeStyle='#59564d';ctx.lineWidth=thick*.32;ctx.stroke();for(let i=2;i<12;i+=2){const [px,py]=pts[i];ctx.fillStyle='#ded9cc';ctx.beginPath();ctx.ellipse(px+thick*.6,py,thick*.16,thick*.34,0,0,Math.PI*2);ctx.fill()}ctx.restore()}
+function eyes(x,y,s=1){ellipse(x,y,34*s,24*s,'#f5f0e2','#171715',3*s);ellipse(x,y+1*s,7*s,17*s,'#171715','#171715',1);ctx.beginPath();ctx.arc(x-2*s,y-7*s,2.5*s,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill()}
+function drawBase(){ctx.fillStyle='#e7e1d4';ctx.fillRect(0,0,W,H); // subtle paper rules
+ctx.strokeStyle='#c9c1b2';ctx.lineWidth=1;for(let y=52;y<H;y+=37){ctx.globalAlpha=.25;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}ctx.globalAlpha=1;ctx.fillStyle='#9e342b';ctx.fillRect(45,34,4,H-68);for(let y=65;y<H;y+=37){ctx.beginPath();ctx.arc(49,y,2,0,Math.PI*2);ctx.fill()} }
+function vignette(){let g=ctx.createRadialGradient(W/2,H/2,120,W/2,H/2,730);g.addColorStop(0,'#0000');g.addColorStop(1,'#2c271c20');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+function scene(){ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);drawBase();
+ if(state==='cover'||state==='title'||state==='hatch'){
+  // engraving-like backdrop
+  for(let i=0;i<8;i++){ctx.strokeStyle='#777264';ctx.globalAlpha=.16;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(180,420,145+i*9,205+i*8,-.25,0,Math.PI*2);ctx.stroke()}ctx.globalAlpha=1;
+  text('A VERY SMALL',690,172,18,'center');text('ADVENTURE',690,199,18,'center');ctx.strokeStyle='#24231f';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(548,217);ctx.lineTo(830,217);ctx.stroke();
+  const title=state==='cover'?'1 to 100':state==='hatch'?'The beginning':'1 to 100';ctx.fillStyle='#171715';ctx.textAlign='center';ctx.font=`${state==='hatch'?72:112}px 'Special Elite', serif`;ctx.fillText(title,690,320);
+  if(state!=='hatch'){ctx.font="italic 20px 'IM Fell English',serif";ctx.fillStyle='#5e594f';ctx.fillText(state==='cover'?'A paper story in one hundred little steps':'The shell remembers the dark',690,360)}
+  // zero rolls forever
+  ctx.save();ctx.translate(803,278);ctx.rotate(anim*2.6);ctx.strokeStyle='#181815';ctx.lineWidth=8;ctx.beginPath();ctx.ellipse(0,0,27,42,0,0,Math.PI*2);ctx.stroke();ctx.restore();
+  // cracked numeral 1 illustration
+  ctx.font="bold 190px 'Special Elite',serif";ctx.textAlign='center';ctx.fillStyle='#171715';ctx.fillText('1',526,510);ctx.strokeStyle='#e7e1d4';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(523,361);ctx.lineTo(512,400);ctx.lineTo(535,418);ctx.lineTo(516,444);ctx.lineTo(538,468);ctx.stroke();
+  egg(955,434,.9,state==='hatch'||state==='title',chosen);ctx.beginPath();ctx.ellipse(955,532,83,12,0,0,Math.PI*2);ctx.strokeStyle='#777164';ctx.lineWidth=1;ctx.stroke();
+  if(state==='hatch'){ctx.fillStyle='#171715';ctx.font="15px 'DM Mono',monospace";ctx.textAlign='center';ctx.fillText('TAP HERE',955,560);ctx.beginPath();ctx.moveTo(955,542);ctx.lineTo(955,520);ctx.stroke()}
+  text('VOL. I  /  THE HATCHING',62,623,12,'left','DM Mono','#625e55');text('PLATE 001',1138,623,12,'right','DM Mono','#625e55');
+ }else if(state==='choose'){
+  text('FIVE SMALL SOULS',600,88,17,'center');text('Which one will come with you?',600,122,28,'center','IM Fell English');
+  for(let i=0;i<5;i++){let x=160+i*220,y=330;egg(x,y,.62,false,i);if(chosen===i){ctx.strokeStyle='#211f1a';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(x,y,77,105,0,0,Math.PI*2);ctx.stroke();text('YOURS',x,465,11,'center','DM Mono','#8b2c26')}text(eggs[i].name.toUpperCase(),x,510,11,'center','DM Mono','#4d4941')}
+  text('Tap an egg to choose your companion',600,587,14,'center','IM Fell English','#5e594f');
+ }else if(state==='journey'||state==='tentacles'||state==='kraken'||state==='climb'||state==='swarm'){
+  // perspective corridor through eerie field
+  const darkness=state==='kraken'||state==='climb'||state==='swarm';ctx.fillStyle=darkness?'#aaa496':'#ded8cb';ctx.fillRect(0,0,W,H);
+  // distant sky hatching
+  ctx.strokeStyle='#777266';ctx.globalAlpha=.2;for(let i=0;i<22;i++){let x=i*58;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+((i%3)-1)*80,270);ctx.stroke()}ctx.globalAlpha=1;
+  // horizon and ground perspective
+  ctx.fillStyle=darkness?'#35342f':'#a9a396';ctx.beginPath();ctx.moveTo(0,400);ctx.quadraticCurveTo(580,310,1200,395);ctx.lineTo(1200,675);ctx.lineTo(0,675);ctx.fill();
+  ctx.strokeStyle='#24231e';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,404);ctx.quadraticCurveTo(580,314,1200,400);ctx.stroke();
+  // scrub / distant crooked trees
+  for(let i=0;i<13;i++){let x=i*102+18,h=70+(i*37%100);line(x,406-h,x-8,406,2,'#292822');line(x-8,406-h*.55,x-35,406-h*.7,2,'#292822');line(x-8,406-h*.55,x+22,406-h*.8,2,'#292822');line(x-8,406-h*.55,x-21,406-h*.25,2,'#292822')}
+  // trail vanishing point
+  ctx.fillStyle=darkness?'#625f55':'#c4bdaf';ctx.beginPath();ctx.moveTo(551,369);ctx.lineTo(661,369);ctx.lineTo(1120,675);ctx.lineTo(80,675);ctx.closePath();ctx.fill();ctx.strokeStyle='#544f45';ctx.lineWidth=2;ctx.stroke();
+  for(let i=0;i<11;i++){let y=394+i*i*2.25;ctx.globalAlpha=.13;line(600-(y-370)*1.25,y,600+(y-370)*1.25,y,1,'#25231e')}ctx.globalAlpha=1;
+  // danger sign
+  if(state==='journey'&&walk>=2 || state==='tentacles'){ctx.save();ctx.translate(835,320);ctx.rotate(-.05);ctx.strokeStyle='#171715';ctx.lineWidth=3;ctx.strokeRect(-42,-50,84,58);ctx.beginPath();ctx.moveTo(0,8);ctx.lineTo(0,120);ctx.stroke();text('DANGER',0,-15,12,'center','DM Mono','#171715');text('↓',0,-1,20,'center','DM Mono','#171715');ctx.restore()}
+  // character advances along path
+  let px=state==='journey'?300+walk*70:state==='climb'?320:430;let py=state==='journey'?595:595;
+  // on path, always stiff
+  stick(px,py,.82,0);
+  // tentacles rise from cracks and withdraw over time
+  if(state==='tentacles'){
+   let rise=Math.min(1,Math.max(0,(anim-dangerStart)/1.4));let retreat=anim-dangerStart>3.7?Math.max(0,1-(anim-dangerStart-3.7)/2.3):1;let h=rise*retreat;
+   // several ink-dark limbs behind eyes
+   tentacle(160,604,310*h,0,28);tentacle(330,625,370*h,1,26);tentacle(880,620,390*h,2,34);tentacle(1060,620,270*h,3,22);
+   for(let i=0;i<5;i++){let ex=220+i*174,ey=335+Math.sin(i*2)*22;ctx.globalAlpha=h;eyes(ex,ey,0.65+((i%2)*.2));ctx.globalAlpha=1}
+   for(let i=0;i<18;i++){let xx=60+i*64;line(xx,610,xx+Math.sin(i)*28,594,1,'#171715')}
+   text('THE GROUND IS LOOKING BACK',600,165,14,'center','DM Mono','#2c2922');
+  }
+  if(state==='kraken'||state==='climb'||state==='swarm'){
+   // monumental eye-ridge in the distance
+   ctx.fillStyle='#292824';ctx.beginPath();ctx.moveTo(0,330);ctx.quadraticCurveTo(190,165,405,287);ctx.quadraticCurveTo(590,130,760,279);ctx.quadraticCurveTo(1000,130,1200,276);ctx.lineTo(1200,413);ctx.lineTo(0,413);ctx.fill();
+   eyes(310,294,1.45);eyes(625,263,1.7);eyes(965,290,1.5);
+   // long silhouettes loom behind
+   tentacle(54,410,260,0,31);tentacle(1148,411,315,2,34);
+   if(state==='kraken'){
+    ctx.fillStyle='#d9d2c4';ctx.beginPath();ctx.arc(600,377,34,Math.PI,0);ctx.lineTo(634,382);ctx.lineTo(566,382);ctx.fill();ctx.strokeStyle='#171715';ctx.lineWidth=3;ctx.stroke();text('A BUTTON IN THE DARK',600,485,13,'center');
+   }
+  }
+  if(state==='climb'||state==='swarm'){
+   // staircase perspective, drawn from lower foreground toward vanishing point
+   let count=state==='climb'?Math.min(7,stairs+1):10;
+   for(let i=0;i<count;i++){let t=i/(count-1);let x=600-t*185,y=630-t*300,w=245-t*175,h=16-t*7;ctx.fillStyle=i%2?'#c9c2b5':'#e8e2d5';ctx.fillRect(x-w/2,y,w,h);ctx.strokeStyle='#171715';ctx.lineWidth=2;ctx.strokeRect(x-w/2,y,w,h);line(x-w/2,y+h,x+w/2,y+h,2,'#171715')}
+   if(state==='climb'){stick(600-stairs*24,580-stairs*34,.74);for(let i=0;i<stairs;i++){let xx=590-i*20,yy=625-i*39;ellipse(xx,yy,5,3,'#171715','#171715',1)}}
+  }
+  if(state==='swarm'){
+   // a crowd of krakens overtakes the page
+   for(let i=0;i<13;i++){let x=30+i*96,y=250+Math.sin(i*2.4)*74,s=.45+(i%4)*.17;eyes(x,y,s);tentacle(x-36,390,180+(i%3)*45,i,12+(i%3)*4);tentacle(x+35,390,155+(i%4)*35,i+2,11)}
+   ctx.fillStyle='#171715';ctx.fillRect(0,0,W,H);ctx.globalAlpha=.28;for(let i=0;i<22;i++)line(i*58,0,i*58+120,H,1,'#aaa496');ctx.globalAlpha=1;
+   text('100',600,350,48,'center','Special Elite','#e8e2d5');
+  }
+ }
+ if(state==='ending'){ctx.fillStyle='#000';ctx.fillRect(0,0,W,H)}
+ vignette();
+}
+function resize(){const r=canvas.getBoundingClientRect();const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);scene()}
+function tick(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;anim+=dt;if(state==='tentacles'&&anim-dangerStart>5.8&&!actions.children.length)setUI();scene();requestAnimationFrame(tick)}
+function advance(){walk++;tone(160,.07,'square',.02);if(walk>=3&&walk<4){state='tentacles';dangerStart=anim;setUI()}else if(walk>=6){state='kraken';setUI()}else setUI()}
+canvas.addEventListener('pointerdown',e=>{if(state==='hatch'){eggTaps++;tone(eggTaps>=4?90:250,.1,eggTaps>=4?'triangle':'square',.035);if(eggTaps>=4){state='choose';setUI()}else setUI()}else if(state==='choose'){const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;chosen=Math.max(0,Math.min(4,Math.floor((x/W)*5)));renderPicker();tone(330,.07)}});
+function renderPicker(){picker.innerHTML='';eggs.forEach((e,i)=>{const b=document.createElement('button');b.className='egg-option'+(i===chosen?' selected':'');b.setAttribute('aria-label',`Choose ${e.name}`);b.innerHTML=`<svg viewBox="0 0 100 120" aria-hidden="true"><path d="M50 7C78 8 89 36 87 66c-2 29-17 47-37 47S15 94 13 66C11 37 22 8 50 7Z" fill="#f8f5eb" stroke="#191916" stroke-width="3"/>${i===1?'<path d="m54 13-9 24 11 8-12 17 10 13" fill="none" stroke="#191916" stroke-width="3"/>':''}${i===3?'<circle cx="30" cy="47" r="4"/><circle cx="69" cy="35" r="4"/><circle cx="67" cy="78" r="4"/>':''}<circle cx="39" cy="57" r="2.5"/><circle cx="61" cy="57" r="2.5"/></svg>`;b.onclick=()=>{chosen=i;renderPicker();tone(350,.07)};picker.appendChild(b)})}
+window.addEventListener('resize',resize);resize();renderPicker();setUI();requestAnimationFrame(tick);
+})();
+</script>
+</main>
+</body>
+</html>
