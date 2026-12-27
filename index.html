@@ -14,6 +14,7 @@
   <section class="game-shell" aria-label="Ash and Astral game">
     <canvas id="game" width="960" height="600" aria-label="Platform adventure game"></canvas>
     <div class="topline"><span id="chapterLabel">PROLOGUE · THE TAKING</span><span class="progress-wrap"><span id="progressText">0%</span><span class="progress"><i id="progressFill"></i></span></span></div>
+    <div class="upgrade-hud"><span class="gear-total">⚙ <b id="gearCount">0</b></span><button id="upgradeButton" type="button" disabled>UPGRADE 2 ⚙</button></div>
 
     <div class="message" id="message"></div>
     <div class="dialogue" id="dialogue"><span class="speaker">THE OLD STAR</span><p id="dialogueText"></p><button id="dialogueNext">CONTINUE <b>→</b></button></div>
@@ -29,7 +30,7 @@
       </div>
     </div>
   </section>
-  <footer class="controls"><span><b>MOVE</b> A / D or ← →</span><span><b>JUMP</b> SPACE / W / ↑</span><span><b>WEB</b> Q / WEB BUTTON → CLICK A KNOT</span><span><b>PAUSE</b> P</span></footer>
+  <footer class="controls"><span><b>MOVE</b> A / D or ← →</span><span><b>JUMP</b> SPACE / W / ↑ · UPGRADE UNLOCKS DOUBLE-JUMP</span><span><b>WEB</b> Q / WEB BUTTON → CLICK A KNOT</span><span><b>UPGRADE</b> COLLECT GEARS · U / BUTTON</span><span><b>PAUSE</b> P</span></footer>
   <div class="sound-note">HEADPHONES OPTIONAL · SOUND ON</div>
 </main>
 <script src="game.js"></script>
