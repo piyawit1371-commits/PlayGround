@@ -19,9 +19,18 @@
     <div class="message" id="message"></div>
     <div class="dialogue" id="dialogue"><span class="speaker">THE OLD STAR</span><p id="dialogueText"></p><button id="dialogueNext">CONTINUE <b>→</b></button></div>
     <div class="pause-tag" id="pauseTag">PAUSED <span>PRESS P TO RESUME</span></div>
+    <div class="touch-controls" aria-label="Touch controls">
+      <div class="touch-group movement-controls" aria-label="Movement">
+        <button type="button" data-key="left" aria-label="Walk left">←</button>
+        <button type="button" data-key="right" aria-label="Walk right">→</button>
+      </div>
+      <div class="touch-group action-controls" aria-label="Actions">
+        <button type="button" data-key="jump" aria-label="Jump">↑</button>
+        <button type="button" data-key="cast" aria-label="Cast power">✧</button>
+      </div>
+    </div>
   </section>
   <footer class="controls"><span><b>MOVE</b> A / D or ← →</span><span><b>JUMP</b> SPACE / W / ↑</span><span><b>CAST</b> X / CLICK</span><span><b>CHANGE SIGIL</b> 1—4</span><span><b>PAUSE</b> P</span></footer>
-  <div class="touch-controls" aria-label="Touch controls"><div class="touch-group"><button data-key="left">←</button><button data-key="right">→</button></div><div class="touch-group"><button data-key="jump">↑</button><button data-key="cast">✧</button></div></div>
   <div class="sound-note">HEADPHONES OPTIONAL · SOUND ON</div>
 </main>
 <script src="game.js"></script>
